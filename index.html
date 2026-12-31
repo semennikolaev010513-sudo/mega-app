@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,145 +7,168 @@
 <title>MEGA APP</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#10111b;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:25px 20px;
- background:#191a2b;
- display:flex;justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:27px;font-weight:bold;color:#a78bfa}
-.balance{
- margin:20px;padding:25px;
- background:linear-gradient(135deg,#7045d8,#a45be8);
- border-radius:20px;
-}
-.balance small{opacity:.8}
-.balance h1{font-size:36px;margin:12px 0}
-nav{
- display:flex;gap:8px;padding:10px;
-}
-nav button{
- flex:1;padding:13px 5px;
- border:0;border-radius:12px;
- background:#25263a;color:white;
-}
+body{margin:0;background:#10111b;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#191a2b;display:flex;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;color:#b18aff}
+.balance{margin:16px;padding:22px;border-radius:18px;background:linear-gradient(130deg,#7045d8,#ad58e9)}
+.balance h1{font-size:32px;margin:10px 0}
+nav{display:flex;overflow:auto;gap:7px;padding:10px}
+nav button{flex:1;min-width:75px;padding:12px 7px;background:#25263a;color:white;border:0;border-radius:12px}
 nav button.active{background:#8054dc}
-main{padding:15px}
-h2{font-size:21px}
-.task{
- background:#1d1e30;
- border:1px solid #303149;
- padding:17px;border-radius:16px;
- margin:12px 0;
-}
-.task button,.action{
- background:#8054dc;color:white;
- border:0;padding:12px 18px;
- border-radius:10px;font-weight:bold;
-}
-.task p{color:#aaa}
+main{padding:14px}
 .page{display:none}
 .page.active{display:block}
-footer{
- text-align:center;color:#777;
- padding:25px;font-size:12px
-}
+.card{background:#1d1e30;border:1px solid #34354c;padding:17px;border-radius:16px;margin:12px 0}
+button.action{background:#8054dc;color:white;border:0;padding:12px 17px;border-radius:10px;font-weight:bold}
+button:disabled{opacity:.5}
+.case{font-size:45px;text-align:center;padding:15px}
+.price{color:#c5a5ff}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+small,.muted{color:#aaa}
+input{width:100%;padding:12px;background:#292a3c;border:1px solid #555;color:white;border-radius:9px}
+footer{text-align:center;color:#777;padding:25px}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">✦ MEGA APP</div>
- <div>👤 Профиль</div>
-</header>
+<header><div class="logo">✦ MEGA APP</div><div>👤 MEGA</div></header>
 
 <div class="balance">
- <small>ТВОЙ БАЛАНС · ДЕМО</small>
- <h1 id="balance">0 ₽</h1>
- <small>Демонстрационные баллы, не реальные деньги</small>
+<small>ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</small>
+<h1 id="balance">100 баллов</h1>
+<small>Баллы не являются деньгами</small>
 </div>
 
 <nav>
- <button class="active" onclick="showPage('home',this)">Главная</button>
- <button onclick="showPage('tasks',this)">Задания</button>
- <button onclick="showPage('profile',this)">Профиль</button>
+<button class="active" onclick="page('home',this)">Главная</button>
+<button onclick="page('cases',this)">🎁 Кейсы</button>
+<button onclick="page('upgrade',this)">⬆️ Апгрейд</button>
+<button onclick="page('inventory',this)">🎒 Склад</button>
+<button onclick="page('wallet',this)">⭐ Баланс</button>
 </nav>
 
 <main>
-
 <section id="home" class="page active">
- <h2>Добро пожаловать! 👋</h2>
- <div class="task">
-  <h3>🎯 Выполняй задания</h3>
-  <p>Выбирай доступные задания и знакомься с платформой.</p>
-  <button onclick="showPage('tasks',document.querySelectorAll('nav button')[1])">Смотреть задания</button>
- </div>
- <div class="task">
-  <h3>💎 MEGA APP</h3>
-  <p>Твоя площадка для заданий и вознаграждений.</p>
- </div>
+<h2>Добро пожаловать! 👋</h2>
+<div class="card">
+<h3>🎁 Кейсы</h3>
+<p>Открывай бесплатные кейсы и собирай коллекцию.</p>
+<button class="action" onclick="page('cases',document.querySelectorAll('nav button')[1])">Открыть кейсы</button>
+</div>
+<div class="card">
+<h3>⭐ MEGA APP</h3>
+<p>Твоя игровая площадка с предметами и заданиями.</p>
+</div>
 </section>
 
-<section id="tasks" class="page">
- <h2>Доступные задания</h2>
- <div class="task">
-  <h3>📱 Ознакомиться с приложением</h3>
-  <p>Посмотри главную страницу MEGA APP.</p>
-  <button onclick="complete(this,10)">Выполнить · 10 баллов</button>
- </div>
- <div class="task">
-  <h3>⭐ Изучить раздел заданий</h3>
-  <p>Открой раздел и ознакомься с ним.</p>
-  <button onclick="complete(this,15)">Выполнить · 15 баллов</button>
- </div>
- <div class="task">
-  <h3>👤 Посмотреть профиль</h3>
-  <p>Познакомься с настройками профиля.</p>
-  <button onclick="complete(this,5)">Выполнить · 5 баллов</button>
- </div>
+<section id="cases" class="page">
+<h2>🎁 Кейсы</h2>
+<div class="card">
+<div class="case">🎁</div>
+<h3>Бесплатный кейс</h3>
+<p>Содержимое — виртуальные предметы коллекции.</p>
+<p class="price">Цена: 20 баллов</p>
+<button class="action" onclick="openCase(this)">Открыть кейс</button>
+<p id="result" class="muted"></p>
+</div>
 </section>
 
-<section id="profile" class="page">
- <h2>Мой профиль</h2>
- <div class="task">
-  <h3>👤 Пользователь MEGA</h3>
-  <p>Баланс: <b id="profileBalance">0 ₽</b></p>
-  <p>Статус: Новый пользователь</p>
-  <p>Результаты заданий сохраняются на этом устройстве.</p>
- </div>
+<section id="upgrade" class="page">
+<h2>⬆️ Апгрейд</h2>
+<div class="card">
+<p>Улучшай предметы своей коллекции за виртуальные баллы.</p>
+<p>Выбери предмет в инвентаре и нажми «Улучшить».</p>
+<div id="upgradeItems"></div>
+<p class="muted">Апгрейд не приносит денежный выигрыш.</p>
+</div>
 </section>
 
+<section id="inventory" class="page">
+<h2>🎒 Мой инвентарь</h2>
+<div id="items"></div>
+</section>
+
+<section id="wallet" class="page">
+<h2>⭐ Пополнение</h2>
+<div class="card">
+<p>Покупка пакетов баллов через Telegram Stars.</p>
+<p class="muted">Платёжные кнопки заработают после подключения серверной части и Telegram Payments.</p>
+<button class="action" onclick="buy(50)">50 ⭐</button>
+<button class="action" onclick="buy(100)">100 ⭐</button>
+<button class="action" onclick="buy(250)">250 ⭐</button>
+</div>
+<div class="card">
+<h3>💸 Вывод</h3>
+<p>Виртуальные баллы нельзя обменять на деньги.</p>
+<p class="muted">Здесь можно будет просматривать историю операций.</p>
+</div>
+<div class="card">
+<h3>📜 История</h3>
+<div id="history">Операций пока нет.</div>
+</div>
+</section>
 </main>
-
-<footer>MEGA APP © 2026 · Демоверсия</footer>
+<footer>MEGA APP © 2026</footer>
 
 <script>
-let balance=Number(localStorage.getItem('megaBalance')||0);
+let balance=100;
+let inventory=[];
+let history=[];
 
+function page(id,btn){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ render();
+}
 function update(){
  document.getElementById('balance').textContent=balance+' баллов';
- document.getElementById('profileBalance').textContent=balance+' баллов';
 }
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-}
-function complete(btn,amount){
- if(btn.disabled)return;
- balance+=amount;
- localStorage.setItem('megaBalance',balance);
- btn.textContent='Выполнено ✓';
+function openCase(btn){
+ if(balance<20){
+  document.getElementById('result').textContent='Недостаточно баллов!';
+  return;
+ }
+ balance-=20;
+ let prizes=['🌟 Звёздный предмет','💎 Кристалл','🟣 Фиолетовый предмет','👑 Корона'];
+ let prize=prizes[Math.floor(Math.random()*prizes.length)];
  btn.disabled=true;
+ btn.textContent='Открываем...';
+ document.getElementById('result').textContent='🎰 Открытие кейса...';
+ setTimeout(()=>{
+  inventory.push(prize);
+  document.getElementById('result').textContent='Получено: '+prize+' 🎉';
+  btn.disabled=false;
+  btn.textContent='Открыть ещё';
+  history.unshift('Открыт бесплатный кейс');
+  update();
+  render();
+ },1600);
  update();
 }
-update();
+function render(){
+ document.getElementById('items').innerHTML=inventory.length
+ ?inventory.map((x,i)=>'<div class="card item"><span>'+x+'</span><button class="action" onclick="upgrade('+i+')">Улучшить · 5</button></div>').join('')
+ :'<div class="card">Инвентарь пока пуст. Открой кейс!</div>';
+ document.getElementById('upgradeItems').innerHTML=inventory.length
+ ?'Предметов в коллекции: '+inventory.length
+ :'Сначала получи предмет в кейсе.';
+ document.getElementById('history').innerHTML=history.length
+ ?history.map(x=>'<p>'+x+'</p>').join('')
+ :'Операций пока нет.';
+}
+function upgrade(i){
+ if(balance<5){alert('Недостаточно баллов');return}
+ balance-=5;
+ inventory[i]='✨ Улучшенный предмет';
+ history.unshift('Улучшен предмет коллекции');
+ update();render();
+ alert('Предмет улучшен!');
+}
+function buy(stars){
+ alert('Для оплаты '+stars+' Stars нужно подключить Telegram Payments и сервер. Пока реальные платежи не принимаются.');
+}
+update();render();
 </script>
-
 </body>
-  </html>
+</html>

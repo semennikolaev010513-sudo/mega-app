@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEGA APP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10111b;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px;
+ background:#191a2b;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+.balance{
+ margin:20px;padding:25px;
+ background:linear-gradient(135deg,#7045d8,#a45be8);
+ border-radius:20px;
+}
+.balance small{opacity:.8}
+.balance h1{font-size:36px;margin:12px 0}
+nav{
+ display:flex;gap:8px;padding:10px;
+}
+nav button{
+ flex:1;padding:13px 5px;
+ border:0;border-radius:12px;
+ background:#25263a;color:white;
+}
+nav button.active{background:#8054dc}
+main{padding:15px}
+h2{font-size:21px}
+.task{
+ background:#1d1e30;
+ border:1px solid #303149;
+ padding:17px;border-radius:16px;
+ margin:12px 0;
+}
+.task button,.action{
+ background:#8054dc;color:white;
+ border:0;padding:12px 18px;
+ border-radius:10px;font-weight:bold;
+}
+.task p{color:#aaa}
+.page{display:none}
+.page.active{display:block}
+footer{
+ text-align:center;color:#777;
+ padding:25px;font-size:12px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ MEGA APP</div>
+ <div>👤 Профиль</div>
+</header>
+
+<div class="balance">
+ <small>ТВОЙ БАЛАНС · ДЕМО</small>
+ <h1 id="balance">0 ₽</h1>
+ <small>Демонстрационные баллы, не реальные деньги</small>
+</div>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">Главная</button>
+ <button onclick="showPage('tasks',this)">Задания</button>
+ <button onclick="showPage('profile',this)">Профиль</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+ <h2>Добро пожаловать! 👋</h2>
+ <div class="task">
+  <h3>🎯 Выполняй задания</h3>
+  <p>Выбирай доступные задания и знакомься с платформой.</p>
+  <button onclick="showPage('tasks',document.querySelectorAll('nav button')[1])">Смотреть задания</button>
+ </div>
+ <div class="task">
+  <h3>💎 MEGA APP</h3>
+  <p>Твоя площадка для заданий и вознаграждений.</p>
+ </div>
+</section>
+
+<section id="tasks" class="page">
+ <h2>Доступные задания</h2>
+ <div class="task">
+  <h3>📱 Ознакомиться с приложением</h3>
+  <p>Посмотри главную страницу MEGA APP.</p>
+  <button onclick="complete(this,10)">Выполнить · 10 баллов</button>
+ </div>
+ <div class="task">
+  <h3>⭐ Изучить раздел заданий</h3>
+  <p>Открой раздел и ознакомься с ним.</p>
+  <button onclick="complete(this,15)">Выполнить · 15 баллов</button>
+ </div>
+ <div class="task">
+  <h3>👤 Посмотреть профиль</h3>
+  <p>Познакомься с настройками профиля.</p>
+  <button onclick="complete(this,5)">Выполнить · 5 баллов</button>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>Мой профиль</h2>
+ <div class="task">
+  <h3>👤 Пользователь MEGA</h3>
+  <p>Баланс: <b id="profileBalance">0 ₽</b></p>
+  <p>Статус: Новый пользователь</p>
+  <p>Результаты заданий сохраняются на этом устройстве.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>MEGA APP © 2026 · Демоверсия</footer>
+
+<script>
+let balance=Number(localStorage.getItem('megaBalance')||0);
+
+function update(){
+ document.getElementById('balance').textContent=balance+' баллов';
+ document.getElementById('profileBalance').textContent=balance+' баллов';
+}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function complete(btn,amount){
+ if(btn.disabled)return;
+ balance+=amount;
+ localStorage.setItem('megaBalance',balance);
+ btn.textContent='Выполнено ✓';
+ btn.disabled=true;
+ update();
+}
+update();
+</script>
+
+</body>
+  </html>

@@ -3,103 +3,155 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MEGA APP</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10111b;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#191a2b;display:flex;justify-content:space-between}
-.logo{font-size:25px;font-weight:bold;color:#b18aff}
-.balance{margin:16px;padding:22px;border-radius:18px;background:linear-gradient(130deg,#7045d8,#ad58e9)}
-.balance h1{font-size:32px;margin:10px 0}
-nav{display:flex;overflow:auto;gap:7px;padding:10px}
-nav button{flex:1;min-width:75px;padding:12px 7px;background:#25263a;color:white;border:0;border-radius:12px}
-nav button.active{background:#8054dc}
+body{margin:0;background:#10111b;color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:20px;background:#191a2b;display:flex;justify-content:space-between}
+.logo{font-size:23px;font-weight:bold;color:#b18aff}
+.balance{margin:15px;padding:20px;border-radius:18px;background:linear-gradient(130deg,#7045d8,#ad58e9)}
+.balance h1{font-size:30px;margin:10px 0}
 main{padding:14px}
-.page{display:none}
-.page.active{display:block}
-.card{background:#1d1e30;border:1px solid #34354c;padding:17px;border-radius:16px;margin:12px 0}
-button.action{background:#8054dc;color:white;border:0;padding:12px 17px;border-radius:10px;font-weight:bold}
-button:disabled{opacity:.5}
-.case{font-size:45px;text-align:center;padding:15px}
+.page{display:none}.page.active{display:block}
+.card{background:#1d1e30;border:1px solid #34354c;padding:16px;border-radius:16px;margin:12px 0}
+button{cursor:pointer;color:white;border:0;border-radius:10px;padding:12px;background:#8054dc;font-weight:bold}
+button:disabled{opacity:.4}
+.action{background:#8054dc}
+.secondary{background:#303149}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191a2b;display:flex;justify-content:space-around;padding:9px 3px;z-index:5}
+nav button{background:transparent;padding:9px 5px;font-size:12px;flex:1}
+nav button.active{background:#8054dc}
+.case{font-size:48px;text-align:center;padding:8px}
 .price{color:#c5a5ff}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
-small,.muted{color:#aaa}
-input{width:100%;padding:12px;background:#292a3c;border:1px solid #555;color:white;border-radius:9px}
-footer{text-align:center;color:#777;padding:25px}
+.muted,small{color:#aaa}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid .card{text-align:center;margin:0}
+input,select{width:100%;padding:13px;background:#292a3c;border:1px solid #555;color:white;border-radius:9px;margin:7px 0}
+input::placeholder{color:#aaa}
+.upgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upbox{background:#292a3c;border-radius:12px;padding:12px;min-height:120px}
+.upbox button{width:100%;margin-top:8px}
+.result{text-align:center;font-size:19px;padding:12px}
+footer{text-align:center;color:#777;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ MEGA APP</div><div>👤 MEGA</div></header>
+
+<header>
+<div class="logo">✦ MEGA APP</div>
+<div>👤 MEGA</div>
+</header>
 
 <div class="balance">
-<small>ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</small>
+<small>ТВОЙ ИГРОВОЙ БАЛАНС</small>
 <h1 id="balance">100 баллов</h1>
-<small>Баллы не являются деньгами</small>
+<small>Виртуальные игровые баллы</small>
 </div>
-
-<nav>
-<button class="active" onclick="page('home',this)">Главная</button>
-<button onclick="page('cases',this)">🎁 Кейсы</button>
-<button onclick="page('upgrade',this)">⬆️ Апгрейд</button>
-<button onclick="page('inventory',this)">🎒 Склад</button>
-<button onclick="page('wallet',this)">⭐ Баланс</button>
-</nav>
 
 <main>
 <section id="home" class="page active">
 <h2>Добро пожаловать! 👋</h2>
 <div class="card">
-<h3>🎁 Кейсы</h3>
-<p>Открывай бесплатные кейсы и собирай коллекцию.</p>
-<button class="action" onclick="page('cases',document.querySelectorAll('nav button')[1])">Открыть кейсы</button>
+<h3>🎮 MEGA GAMES</h3>
+<p>Играй, открывай кейсы и собирай коллекцию.</p>
+<button onclick="showPage('games')">Все игры</button>
 </div>
 <div class="card">
-<h3>⭐ MEGA APP</h3>
-<p>Твоя игровая площадка с предметами и заданиями.</p>
+<h3>🎁 Бесплатный кейс</h3>
+<p>Одно бесплатное открытие в сутки.</p>
+<button onclick="showPage('cases')">Открыть кейсы</button>
+</div>
+<div class="card">
+<h3>⚡ Апгрейд</h3>
+<p>Попробуй улучшить свои скины.</p>
+<button onclick="showPage('upgrade')">Перейти к апгрейду</button>
+</div>
+</section>
+
+<section id="games" class="page">
+<h2>🎮 Игры</h2>
+<div class="card">
+<h3>🎁 Кейсы</h3>
+<p>Открывай кейсы и получай предметы.</p>
+<button onclick="showPage('cases')">Играть</button>
+</div>
+<div class="card">
+<h3>⚡ Апгрейд</h3>
+<p>Пробуй получить более дорогой скин.</p>
+<button onclick="showPage('upgrade')">Играть</button>
 </div>
 </section>
 
 <section id="cases" class="page">
-<h2>🎁 Кейсы</h2>
-<div class="card">
-<div class="case">🎁</div>
-<h3>Бесплатный кейс</h3>
-<p>Содержимое — виртуальные предметы коллекции.</p>
-<p class="price">Цена: 20 баллов</p>
-<button class="action" onclick="openCase(this)">Открыть кейс</button>
-<p id="result" class="muted"></p>
+<h2>🎁 Все кейсы</h2>
+<div class="grid" id="caseList"></div>
+<div id="caseDetail" class="card" style="display:none">
+<button class="secondary" onclick="closeCase()">← Назад к кейсам</button>
+<div class="case" id="caseEmoji">🎁</div>
+<h2 id="caseName" style="text-align:center"></h2>
+<p id="casePrice" class="price" style="text-align:center"></p>
+<button class="action" style="width:100%" id="openButton" onclick="openCase()">ОТКРЫТЬ КЕЙС</button>
+<div id="caseResult" class="result"></div>
 </div>
 </section>
 
 <section id="upgrade" class="page">
-<h2>⬆️ Апгрейд</h2>
+<h2>⚡ MEGA UPGRADE</h2>
 <div class="card">
-<p>Улучшай предметы своей коллекции за виртуальные баллы.</p>
-<p>Выбери предмет в инвентаре и нажми «Улучшить».</p>
-<div id="upgradeItems"></div>
-<p class="muted">Апгрейд не приносит денежный выигрыш.</p>
+<p>Выбери предмет, который отдаёшь, и предмет, который хочешь получить.</p>
+<div class="upgrid">
+<div class="upbox">
+<b>СЛЕВА: ТВОЙ СКИН</b>
+<div id="sourcePreview" class="result">📦</div>
+<select id="sourceSelect" onchange="calculateChance()">
+<option value="">Выбери предмет</option>
+</select>
+</div>
+<div class="upbox">
+<b>СПРАВА: ЦЕЛЬ</b>
+<div id="targetPreview" class="result">💎</div>
+<select id="targetSelect" onchange="calculateChance()">
+<option value="">Выбери цель</option>
+</select>
+</div>
+</div>
+<div class="card">
+<p>Шанс успеха</p>
+<h1 id="chance" style="text-align:center;color:#b18aff">—</h1>
+<div id="chanceText" class="muted" style="text-align:center">Выбери два предмета</div>
+<button id="upgradeButton" style="width:100%;margin-top:15px" onclick="doUpgrade()" disabled>⚡ УЛУЧШИТЬ</button>
+</div>
+<p class="muted">При неудаче исходный предмет теряется. Все предметы и баллы виртуальные.</p>
+<div id="upgradeResult" class="result"></div>
 </div>
 </section>
 
 <section id="inventory" class="page">
-<h2>🎒 Мой инвентарь</h2>
+<h2>🎒 Мой склад</h2>
 <div id="items"></div>
 </section>
 
 <section id="wallet" class="page">
-<h2>⭐ Пополнение</h2>
+<h2>⭐ Баланс</h2>
 <div class="card">
-<p>Покупка пакетов баллов через Telegram Stars.</p>
-<p class="muted">Платёжные кнопки заработают после подключения серверной части и Telegram Payments.</p>
-<button class="action" onclick="buy(50)">50 ⭐</button>
-<button class="action" onclick="buy(100)">100 ⭐</button>
-<button class="action" onclick="buy(250)">250 ⭐</button>
+<h3>Пополнение</h3>
+<p>Пакеты Telegram Stars</p>
+<button onclick="buy(50)">50 ⭐</button>
+<button onclick="buy(100)">100 ⭐</button>
+<button onclick="buy(250)">250 ⭐</button>
+<p class="muted">Для настоящей оплаты необходимо подключить сервер и Telegram Payments.</p>
+</div>
+<div class="card">
+<h3>🎟️ Промокод</h3>
+<input id="promoInput" placeholder="Введи промокод">
+<button onclick="activatePromo()">Активировать</button>
+<p id="promoResult"></p>
 </div>
 <div class="card">
 <h3>💸 Вывод</h3>
-<p>Виртуальные баллы нельзя обменять на деньги.</p>
-<p class="muted">Здесь можно будет просматривать историю операций.</p>
+<p>Игровые баллы не являются деньгами и не выводятся.</p>
 </div>
 <div class="card">
 <h3>📜 История</h3>
@@ -107,68 +159,277 @@ footer{text-align:center;color:#777;padding:25px}
 </div>
 </section>
 </main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠<br>Главная</button>
+<button onclick="showPage('games',this)">🎮<br>Игры</button>
+<button onclick="showPage('cases',this)">🎁<br>Кейсы</button>
+<button onclick="showPage('upgrade',this)">⚡<br>Апгрейд</button>
+<button onclick="showPage('inventory',this)">🎒<br>Склад</button>
+<button onclick="showPage('wallet',this)">⭐<br>Баланс</button>
+</nav>
+
 <footer>MEGA APP © 2026</footer>
 
 <script>
-let balance=100;
-let inventory=[];
-let history=[];
+const catalog=[
+{name:"Звёздный скин",emoji:"🌟",value:100},
+{name:"Кристалл",emoji:"💎",value:200},
+{name:"Фиолетовый скин",emoji:"🟣",value:300},
+{name:"Корона",emoji:"👑",value:500},
+{name:"Огненный скин",emoji:"🔥",value:800},
+{name:"Дракон",emoji:"🐉",value:1200},
+{name:"Алмазный скин",emoji:"💠",value:2000},
+{name:"Космический скин",emoji:"🌌",value:3500},
+{name:"Мифический скин",emoji:"🔮",value:6000},
+{name:"Мега скин",emoji:"⚡",value:10000}
+];
 
-function page(id,btn){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');
- render();
+const cases=[
+{name:"Бесплатный кейс",emoji:"🎁",price:0,free:true},
+{name:"Обычный",emoji:"📦",price:100},
+{name:"Серебряный",emoji:"🥈",price:250},
+{name:"Золотой",emoji:"🥇",price:500},
+{name:"Алмазный",emoji:"💎",price:1000},
+{name:"Мега",emoji:"🚀",price:2500},
+{name:"Элитный",emoji:"👑",price:5000},
+{name:"Тайный",emoji:"🔮",price:10000},
+{name:"Легендарный",emoji:"⚡",price:25000},
+{name:"Божественный",emoji:"🌌",price:50000}
+];
+
+let saved;
+try{saved=JSON.parse(localStorage.getItem("megaSave")||"null")}catch(e){saved=null}
+let balance=saved?.balance??100;
+let inventory=saved?.inventory??[];
+let history=saved?.history??[];
+let usedPromos=saved?.usedPromos??[];
+let freeDay=saved?.freeDay??"";
+let selectedCase=0;
+
+function save(){
+localStorage.setItem("megaSave",JSON.stringify({
+balance,inventory,history,usedPromos,freeDay
+}));
 }
+
+function moscowDay(){
+return new Intl.DateTimeFormat("en-CA",{
+timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"
+}).format(new Date());
+}
+
 function update(){
- document.getElementById('balance').textContent=balance+' баллов';
+document.getElementById("balance").textContent=balance+" баллов";
+save();
 }
-function openCase(btn){
- if(balance<20){
-  document.getElementById('result').textContent='Недостаточно баллов!';
-  return;
- }
- balance-=20;
- let prizes=['🌟 Звёздный предмет','💎 Кристалл','🟣 Фиолетовый предмет','👑 Корона'];
- let prize=prizes[Math.floor(Math.random()*prizes.length)];
- btn.disabled=true;
- btn.textContent='Открываем...';
- document.getElementById('result').textContent='🎰 Открытие кейса...';
- setTimeout(()=>{
-  inventory.push(prize);
-  document.getElementById('result').textContent='Получено: '+prize+' 🎉';
-  btn.disabled=false;
-  btn.textContent='Открыть ещё';
-  history.unshift('Открыт бесплатный кейс');
-  update();
-  render();
- },1600);
- update();
+
+function log(text){
+history.unshift(new Date().toLocaleString("ru-RU")+" — "+text);
+history=history.slice(0,40);
 }
-function render(){
- document.getElementById('items').innerHTML=inventory.length
- ?inventory.map((x,i)=>'<div class="card item"><span>'+x+'</span><button class="action" onclick="upgrade('+i+')">Улучшить · 5</button></div>').join('')
- :'<div class="card">Инвентарь пока пуст. Открой кейс!</div>';
- document.getElementById('upgradeItems').innerHTML=inventory.length
- ?'Предметов в коллекции: '+inventory.length
- :'Сначала получи предмет в кейсе.';
- document.getElementById('history').innerHTML=history.length
- ?history.map(x=>'<p>'+x+'</p>').join('')
- :'Операций пока нет.';
+
+function showPage(id,btn){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
+else{
+let names=["home","games","cases","upgrade","inventory","wallet"];
+document.querySelectorAll("nav button")[names.indexOf(id)]?.classList.add("active");
 }
-function upgrade(i){
- if(balance<5){alert('Недостаточно баллов');return}
- balance-=5;
- inventory[i]='✨ Улучшенный предмет';
- history.unshift('Улучшен предмет коллекции');
- update();render();
- alert('Предмет улучшен!');
+render();
 }
+
+function renderCases(){
+document.getElementById("caseList").innerHTML=cases.map((c,i)=>{
+let freeUsed=c.free&&freeDay===moscowDay();
+return `<div class="card">
+<div class="case">${c.emoji}</div>
+<b>${c.name}</b>
+<p class="price">${c.free?"Бесплатно":c.price+" баллов"}</p>
+<button style="width:100%" onclick="selectCase(${i})">${freeUsed?"Уже открывали":"Выбрать"}</button>
+</div>`;
+}).join("");
+}
+
+function selectCase(i){
+selectedCase=i;
+let c=cases[i];
+document.getElementById("caseList").style.display="none";
+document.getElementById("caseDetail").style.display="block";
+document.getElementById("caseEmoji").textContent=c.emoji;
+document.getElementById("caseName").textContent=c.name;
+document.getElementById("casePrice").textContent=c.free?"Бесплатно":c.price+" баллов";
+document.getElementById("caseResult").textContent="";
+let used=c.free&&freeDay===moscowDay();
+let btn=document.getElementById("openButton");
+btn.disabled=used;
+btn.textContent=used?"Уже открывали сегодня":"ОТКРЫТЬ КЕЙС";
+}
+
+function closeCase(){
+document.getElementById("caseDetail").style.display="none";
+document.getElementById("caseList").style.display="grid";
+renderCases();
+}
+
+function openCase(){
+let c=cases[selectedCase];
+let btn=document.getElementById("openButton");
+if(c.free&&freeDay===moscowDay()){
+alert("Бесплатный кейс уже открыт сегодня!");
+return;
+}
+if(balance<c.price){
+alert("Недостаточно баллов!");
+return;
+}
+balance-=c.price;
+if(c.free)freeDay=moscowDay();
+btn.disabled=true;
+btn.textContent="ОТКРЫВАЕМ...";
+document.getElementById("caseResult").textContent="🎰 Открытие...";
+update();
+setTimeout(()=>{
+let max=selectedCase===0?3:Math.min(9,Math.floor(selectedCase+2));
+let prize=catalog[Math.floor(Math.random()*(max+1))];
+inventory.push({...prize,id:Date.now()+Math.random()});
+document.getElementById("caseResult").innerHTML=
+"🎉 Получено:<br><br>"+prize.emoji+" "+prize.name+
+"<br><small>Стоимость: "+prize.value+" баллов</small>";
+log("Открыт кейс "+c.name+": "+prize.name);
+btn.textContent="ОТКРЫТО";
+render();
+},1300);
+}
+
+function renderInventory(){
+let el=document.getElementById("items");
+if(!inventory.length){
+el.innerHTML='<div class="card">Склад пуст. Открой кейс!</div>';
+return;
+}
+el.innerHTML=inventory.map((x,i)=>`
+<div class="card item">
+<span>${x.emoji} <b>${x.name}</b><br><small>${x.value} баллов</small></span>
+<button onclick="chooseForUpgrade(${i})">Выбрать</button>
+</div>`).join("");
+}
+
+function renderUpgrade(){
+let s=document.getElementById("sourceSelect");
+let t=document.getElementById("targetSelect");
+let oldS=s.value,oldT=t.value;
+s.innerHTML='<option value="">Выбери свой предмет</option>'+
+inventory.map((x,i)=>`<option value="${i}">${x.emoji} ${x.name} (${x.value})</option>`).join("");
+t.innerHTML='<option value="">Выбери цель</option>'+
+catalog.map((x,i)=>`<option value="${i}">${x.emoji} ${x.name} (${x.value})</option>`).join("");
+if(oldS!==""&&inventory[Number(oldS)])s.value=oldS;
+if(oldT!=="")t.value=oldT;
+calculateChance();
+}
+
+function chooseForUpgrade(i){
+showPage("upgrade");
+document.getElementById("sourceSelect").value=String(i);
+calculateChance();
+}
+
+function calculateChance(){
+let si=document.getElementById("sourceSelect").value;
+let ti=document.getElementById("targetSelect").value;
+let btn=document.getElementById("upgradeButton");
+let chanceEl=document.getElementById("chance");
+let result=document.getElementById("upgradeResult");
+result.textContent="";
+if(si===""||ti===""){
+chanceEl.textContent="—";
+document.getElementById("chanceText").textContent="Выбери два предмета";
+btn.disabled=true;
+return;
+}
+let source=inventory[Number(si)];
+let target=catalog[Number(ti)];
+if(!source){btn.disabled=true;return;}
+document.getElementById("sourcePreview").textContent=source.emoji;
+document.getElementById("targetPreview").textContent=target.emoji;
+if(source.value===target.value){
+chanceEl.textContent="50%";
+}else if(target.value<source.value){
+chanceEl.textContent="95%";
+}else{
+let chance=Math.max(1,Math.min(95,Math.round(50*source.value/target.value)));
+chanceEl.textContent=chance+"%";
+}
+document.getElementById("chanceText").textContent=
+"Твой предмет: "+source.value+" · Цель: "+target.value+" баллов";
+btn.disabled=source.value===target.value;
+}
+
+function doUpgrade(){
+let si=Number(document.getElementById("sourceSelect").value);
+let ti=Number(document.getElementById("targetSelect").value);
+let source=inventory[si],target=catalog[ti];
+if(!source||!target)return;
+if(source.value===target.value){
+alert("Выбери цель с другой стоимостью.");
+return;
+}
+let chance=target.value<source.value?95:
+Math.max(1,Math.min(95,Math.round(50*source.value/target.value)));
+let success=Math.random()*100<chance;
+inventory.splice(si,1);
+if(success){
+inventory.push({...target,id:Date.now()+Math.random()});
+document.getElementById("upgradeResult").textContent=
+"🎉 УСПЕХ! Получен "+target.emoji+" "+target.name;
+log("Успешный апгрейд: "+target.name);
+}else{
+document.getElementById("upgradeResult").textContent=
+"❌ Неудача! Предмет потерян.";
+log("Неудачный апгрейд: "+source.name);
+}
+update();
+render();
+}
+
+function activatePromo(){
+let code=document.getElementById("promoInput").value.trim().toUpperCase();
+let result=document.getElementById("promoResult");
+const promos={"MEGA100":100,"WELCOME50":50,"BONUS200":200};
+if(!code){result.textContent="Введи промокод.";return;}
+if(usedPromos.includes(code)){
+result.textContent="Этот промокод уже использован.";
+return;
+}
+if(!promos[code]){
+result.textContent="Промокод недействителен.";
+return;
+}
+balance+=promos[code];
+usedPromos.push(code);
+log("Промокод "+code+": +"+promos[code]+" баллов");
+result.textContent="🎉 Начислено "+promos[code]+" баллов!";
+document.getElementById("promoInput").value="";
+update();
+render();
+}
+
 function buy(stars){
- alert('Для оплаты '+stars+' Stars нужно подключить Telegram Payments и сервер. Пока реальные платежи не принимаются.');
+alert("Оплата "+stars+" Stars пока не подключена. Для настоящего платежа нужен Telegram-бот и сервер.");
 }
-update();render();
+
+function render(){
+update();
+renderCases();
+renderInventory();
+renderUpgrade();
+document.getElementById("history").innerHTML=history.length?
+history.map(x=>"<p>"+x+"</p>").join(""):"Операций пока нет.";
+}
+
+render();
 </script>
 </body>
 </html>
